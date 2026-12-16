@@ -1,0 +1,268 @@
+[
+    {
+        "_comment": "_此节点仅用于说明，实际生成时请移除",
+        "_markers说明": {
+            "_模块(tag)": {
+                "_tag-green": "功能模块（默认）",
+                "_tag-red": "待确认问题模块",
+                "_tag-orange": "暂不覆盖关注模块"
+            },
+            "_优先级(priority)": {
+                "priority-1": "1级-核心",
+                "priority-2": "2级-高优先级",
+                "priority-3": "3级-中等优先级",
+                "priority-4": "4级-低优先级"
+            },
+            "_前置条件(flag)": {
+                "flag-green": "前置条件（默认）"
+            },
+            "_步骤与结果(task)": {
+                "task-start": "操作步骤",
+                "task-done": "预期结果"
+            },
+            "_问题标记(flag)": {
+                "_flag-red": "口径待确认（仅用于问题）",
+                "_flag-orange": "暂不覆盖但有关联（仅用于关注项）",
+                "_flag-blue": "冒烟用例"
+            }
+        },
+        "_层级结构": "文件名称 → [00 待确认问题(tag-red) / 00-A 暂不覆盖但需关注(tag-orange)] → 业务模块(tag-green) → 用例名称(priority) → 前置条件(flag) → 操作步骤(task-start) → 预期结果(task-done)；受影响用例额外挂 ⚠ ISSUE-xx(flag-red) / ⏸ D-xx(flag-orange) 说明节点",
+        "_问题标记规范": "详见 References/问题标记规范.md：红旗=口径待确认，橙旗=暂不覆盖但有关联；红橙不得混用",
+        "_画布结构": "业务画布保留全部用例；冒烟用例在主画布加 flag-blue，并另建第二张画布「冒烟用例（每次构建必执行）」，按阶段复制完整用例，编号与主画布一致",
+        "_冒烟用例规范": "详见 References/冒烟用例规范.md：主干必经 + 仅正向 + 失败阻塞后续，三问全是才算冒烟；通常 10–30 条或 5%–15%",
+        "_测试数据规范": "详见 References/测试数据规范.md：测试数据单独成一份，XMind 使用独立画布；每项含示例值、关联用例、备注",
+        "_structure说明": "org.xmind.ui.logic.right 表示逻辑向右展开结构"
+    },
+    {
+          "title": "登录测试用例",
+          "topic": {
+              "title": "登录测试用例",
+              "topics": [
+                  {
+                      "title": "00 待确认问题（产品口径）",
+                      "markers": ["tag-red"],
+                      "topics": [
+                          {
+                              "title": "ISSUE-01 示例问题标题",
+                              "markers": ["flag-red"],
+                              "topics": [
+                                  {"title": "问题：<文档位置 + 冲突点>"},
+                                  {"title": "影响用例：TC-001、TC-002"},
+                                  {"title": "建议：<处理建议>"}
+                              ]
+                          }
+                      ]
+                  },
+                  {
+                      "title": "00-A 暂不覆盖但需关注",
+                      "markers": ["tag-orange"],
+                      "topics": [
+                          {"title": "标记说明：橙色旗帜 = 本版本暂不覆盖，但与现有用例存在依赖或关联，产品启用时需补测", "markers": ["flag-orange"]},
+                          {
+                              "title": "D-01 示例暂不覆盖范围",
+                              "markers": ["flag-orange"],
+                              "topics": [
+                                  {"title": "状态：PRD x.x 明确预留，本版本暂不覆盖"},
+                                  {"title": "范围：<暂不覆盖的功能范围>"},
+                                  {"title": "关联现有用例：TC-003"},
+                                  {"title": "启用后需补测：<补测清单>"}
+                              ]
+                          }
+                      ]
+                  },
+                  {
+                      "title": "登录",
+                      "markers": ["tag-green"],
+                      "topics": [
+                          {
+                              "title": "正确的用户名密码登录成功",
+                              "markers": ["priority-1"],
+                              "topics": [
+                                  {
+                                      "title": "用户已注册且状态正常",
+                                      "markers": ["flag-green"],
+                                      "topics": [
+                                          {
+                                              "title": "输入正确的【用户名】",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "【用户名】输入成功", "markers": ["task-done"]}]
+                                          },
+                                          {
+                                              "title": "输入正确的【密码】",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "【密码】以密文显示", "markers": ["task-done"]}]
+                                          },
+                                          {
+                                              "title": "点击登录按钮",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "登录成功，跳转至系统首页，显示用户信息", "markers": ["task-done"]}]
+                                          }
+                                      ]
+                                  }
+                              ]
+                          },
+                          {
+                              "title": "用户名支持手机号登录",
+                              "markers": ["priority-1"],
+                              "topics": [
+                                  {
+                                      "title": "用户已绑定手机号",
+                                      "markers": ["flag-green"],
+                                      "topics": [
+                                          {
+                                              "title": "输入已绑定的手机号",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "手机号输入成功", "markers": ["task-done"]}]
+                                          },
+                                          {
+                                              "title": "输入正确密码并点击登录",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "登录成功，跳转至首页", "markers": ["task-done"]}]
+                                          }
+                                      ]
+                                  }
+                              ]
+                          },
+                                                    
+                          {
+                              "title": "SQL注入攻击防护",
+                              "markers": ["priority-1"],
+                              "topics": [
+                                  {
+                                      "title": "进入登录页面",
+                                      "markers": ["flag-green"],
+                                      "topics": [
+                                          {
+                                              "title": "用户名输入' or 1=1 --，输入任意密码，点击登录",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "登录失败，系统无异常", "markers": ["task-done"]}]
+                                          }
+                                      ]
+                                  }
+                              ]
+                          },
+                                                    
+                          {
+                              "title": "登录请求超时",
+                              "markers": ["priority-2"],
+                              "topics": [
+                                  {
+                                      "title": "进入登录页面",
+                                      "markers": ["flag-green"],
+                                      "topics": [
+                                          {
+                                              "title": "模拟网络延迟，输入账号密码登录",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "提示\"请求超时，请重试\"", "markers": ["task-done"]}]
+                                          }
+                                      ]
+                                  }
+                              ]
+                          }
+                          
+                      ]
+                  },
+
+                  {
+                      "title": "成本组",
+                      "markers": ["tag-green"],
+                      "topics": [
+                          {
+                              "title": "香烟主体门店",
+                              "markers": ["priority-2"],
+                              "topics": [
+                                  {
+                                      "title": "未配置推送EBS/期末库存",
+                                      "markers": ["flag-green"],
+                                      "topics": [
+                                          {
+                                              "title": "新增成本组",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "自动配置推送EBS/期末库存", "markers": ["task-done"]}]
+                                          }
+                                      ]
+                                  }
+                              ]
+                          }
+
+                      ]
+                  }
+              ]
+          },
+          "structure": "org.xmind.ui.logic.right"
+      },
+      {
+          "title": "冒烟用例（每次构建必执行）",
+          "topic": {
+              "title": "冒烟用例（每次构建必执行）",
+              "topics": [
+                  {
+                      "title": "使用说明：蓝色旗帜 = 冒烟用例；每次构建/提测前执行本画布；原用例仍保留在业务模块画布中",
+                      "markers": ["flag-blue"]
+                  },
+                  {
+                      "title": "登录",
+                      "markers": ["tag-green"],
+                      "topics": [
+                          {
+                              "title": "正确的用户名密码登录成功",
+                              "markers": ["priority-1", "flag-blue"],
+                              "topics": [
+                                  {
+                                      "title": "前置条件：用户已注册且状态正常",
+                                      "markers": ["flag-green"],
+                                      "topics": [
+                                          {
+                                              "title": "输入正确的【用户名】和【密码】并点击登录",
+                                              "markers": ["task-start"],
+                                              "topics": [{"title": "登录成功，跳转首页", "markers": ["task-done"]}]
+                                          }
+                                      ]
+                                  }
+                              ]
+                          }
+                      ]
+                  }
+              ]
+          },
+          "structure": "org.xmind.ui.logic.right"
+      },
+      {
+          "title": "测试数据（示例）",
+          "topic": {
+              "title": "测试数据（示例）",
+              "topics": [
+                  {"title": "使用说明：独立测试数据，不混入业务/冒烟画布；每项标注关联用例；新建数据加 AUTO_ 前缀并在执行后清理"},
+                  {
+                      "title": "01 基础主数据",
+                      "markers": ["tag-green"],
+                      "topics": [
+                          {
+                              "title": "门店",
+                              "topics": [
+                                  {"title": "示例值：1001 闸北店"},
+                                  {"title": "关联用例：TC-001、TC-002"},
+                                  {"title": "备注：配送点"}
+                              ]
+                          }
+                      ]
+                  },
+                  {
+                      "title": "06 异常与边界数据",
+                      "markers": ["tag-green"],
+                      "topics": [
+                          {
+                              "title": "要货件数边界",
+                              "topics": [
+                                  {"title": "示例值：0；99999；-1；100000"},
+                                  {"title": "关联用例：TC-003"},
+                                  {"title": "备注：有效边界与越界值"}
+                              ]
+                          }
+                      ]
+                  }
+              ]
+          },
+          "structure": "org.xmind.ui.logic.right"
+      }
+]

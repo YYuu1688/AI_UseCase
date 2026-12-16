@@ -1,0 +1,129 @@
+# RTeWMS 出库模块索引
+# 用途：快速定位模块、PRD 章节、用例前缀、核心状态与依赖。
+# 维护：模块卡变更时同步本文件；不要在这里写完整规则。
+
+version: 1
+updated: 2026-11-06
+product: RTeWMS 出库模块
+sources:
+  prd: docs/RTeWMS_出库模块.docx
+  cr_crossdock: "3.7 越库订单播种作业（2026-11，未并入 docx）"
+  xmind: testcases/RTeWMS出库模块测试用例.xmind
+
+modules:
+  - key: order
+    name: 出库订单管理
+    prd: "5.2"
+    xmind: "01 出库订单接入与审核"
+    case_prefix: M1
+    entry: WEB 出库管理 > 出库订单管理
+    states: [待审核, 未分配库存, 分拣中, 部分分拣完成, 全部分拣完成, 已作废]
+    depends_on: [allocation, wave, crossdock]
+    issues: [ISSUE-28, ISSUE-31]
+
+  - key: pipeline
+    name: 分拣流水线配置
+    prd: "5.1"
+    xmind: "06 分拣流水线配置"
+    case_prefix: M6
+    entry: WEB 出库管理 > 分拣流水线管理
+    states: []
+    depends_on: [order, task, picker]
+    issues: [ISSUE-26, ISSUE-34]
+
+  - key: fixed_pick
+    name: 商品固定拣选位
+    prd: "5.3"
+    xmind: "07 商品固定拣选位"
+    case_prefix: M7
+    entry: WEB 出库管理 > 商品固定拣选位
+    states: []
+    depends_on: [allocation]
+    issues: []
+
+  - key: allocation
+    name: 分拣任务管理（库存分配/预占 → 波次 → 任务）
+    prd: "5.4"
+    cr: "3.7.1 / 3.7.2"
+    xmind: "02 分拣任务管理"
+    case_prefix: M2
+    entry: WEB 出库管理 > 分拣流水线管理
+    states:
+      alloc_status: [0待分配, 1部分分配, 2修改订单重新分配, 3已分配]
+      receive_status: [0未收货或已收货已分配, 1已收货待分配, 2收货完成]
+      reserve: [已预占, 已生成波次]
+      task: [待分拣, 分拣中, 已完成]
+    depends_on: [order, fixed_pick, pipeline, receiving]
+    issues: [ISSUE-03, ISSUE-09, ISSUE-10, ISSUE-11, ISSUE-12, ISSUE-13, ISSUE-14, ISSUE-22, ISSUE-23, ISSUE-24]
+
+  - key: picker
+    name: 分拣员管理
+    prd: "5.5"
+    xmind: "08 分拣员管理"
+    case_prefix: M8
+    entry: PDA 出库管理 > 分拣员管理
+    states: []
+    depends_on: [pipeline]
+    issues: [ISSUE-02]
+
+  - key: distribution_pick
+    name: 统配摘果作业
+    prd: "5.6"
+    xmind: "03 统配摘果作业"
+    case_prefix: M3
+    entry: PDA 出库管理 > 统配分拣（摘果）
+    states: [待拣货, 拣货中, 已拣完]
+    depends_on: [allocation, pipeline]
+    issues: [ISSUE-25]
+
+  - key: crossdock
+    name: 越库播种作业
+    prd: "5.7"
+    cr: "3.7.3 / 3.7.4 / 3.7.5 / 3.7.6"
+    xmind: "04 越库播种作业"
+    case_prefix: M4
+    entry: PDA 出库管理 > 越库分拣（播种）
+    states: [待分播, 分播中, 已完成]
+    depends_on: [allocation, pipeline, exception]
+    issues: [ISSUE-15, ISSUE-16, ISSUE-17, ISSUE-18, ISSUE-19, ISSUE-20, ISSUE-21, ISSUE-30]
+
+  - key: exception
+    name: 出库异常处理
+    prd: "5.8"
+    xmind: "05 出库异常处理"
+    case_prefix: M5
+    entry: PDA 出库管理 > 异常处理
+    states: [待处理, 已处理]
+    depends_on: [distribution_pick, crossdock, allocation]
+    issues: [ISSUE-02]
+
+  - key: appointment
+    name: 预约管理
+    prd: "5.9"
+    xmind: "09 预约管理"
+    case_prefix: M9
+    entry: WEB 收货管理 > 预约管理
+    states: [即将开始, 进行中, 已结束]
+    depends_on: [receiving]
+    issues: [ISSUE-29, ISSUE-35]
+
+  - key: common
+    name: 通用规范与权限
+    prd: "2.3 / 4.1"
+    xmind: "10 通用规范与权限"
+    case_prefix: M10
+    entry: 全局
+    states: []
+    depends_on: []
+    issues: [ISSUE-02]
+
+  - key: zhi_cai
+    name: 直采越库（3.7.1 子场景）
+    prd: ""
+    cr: "3.7.1"
+    xmind: ""
+    case_prefix: ""
+    entry: 无独立入口，订单类型=越库且无入库订单
+    states: [待分配, 部分分配, 已分配]
+    depends_on: [allocation]
+    issues: [ISSUE-09]

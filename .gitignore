@@ -1,0 +1,14 @@
+# 本地文档与用例（不推送到仓库）
+docs/
+testcases/
+
+# 本地配置
+.claude/settings.local.json
+
+# 临时/缓存文件
+__pycache__/
+*.py[cod]
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
